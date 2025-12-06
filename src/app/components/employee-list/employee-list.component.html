@@ -1,0 +1,81 @@
+<div class="employee-list-container">
+  <div class="header">
+    <h1>Employee Management System</h1>
+    <a routerLink="/add" class="btn btn-primary">+ Add New Employee</a>
+  </div>
+
+  <div class="stats-cards">
+    <div class="stat-card">
+      <h3>Total Employees</h3>
+      <p class="stat-number">{{ filteredEmployees.length }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Active Employees</h3>
+      <p class="stat-number">{{ getActiveEmployees() }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Total Salary</h3>
+      <p class="stat-number">${{ getTotalSalary() | number }}</p>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <input 
+      type="text" 
+      [(ngModel)]="searchTerm" 
+      (input)="searchEmployees()"
+      placeholder="Search by name, email, department, or position..."
+      class="search-input"
+    />
+  </div>
+
+  <div class="table-container">
+    <table class="employee-table">
+      <thead>
+        <tr>
+          <th (click)="sortBy('id')">ID 
+            <span class="sort-icon">{{ sortField === 'id' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕' }}</span>
+          </th>
+          <th (click)="sortBy('firstName')">Name 
+            <span class="sort-icon">{{ sortField === 'firstName' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕' }}</span>
+          </th>
+          <th (click)="sortBy('email')">Email</th>
+          <th (click)="sortBy('phone')">Phone</th>
+          <th (click)="sortBy('department')">Department</th>
+          <th (click)="sortBy('position')">Position</th>
+          <th (click)="sortBy('salary')">Salary 
+            <span class="sort-icon">{{ sortField === 'salary' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕' }}</span>
+          </th>
+          <th (click)="sortBy('status')">Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employee of filteredEmployees">
+          <td>{{ employee.id }}</td>
+          <td>{{ employee.firstName }} {{ employee.lastName }}</td>
+          <td>{{ employee.email }}</td>
+          <td>{{ employee.phone }}</td>
+          <td>{{ employee.department }}</td>
+          <td>{{ employee.position }}</td>
+          <td>${{ employee.salary | number }}</td>
+          <td>
+            <span class="status-badge" [class.active]="employee.status === 'Active'" 
+                  [class.inactive]="employee.status === 'Inactive'">
+              {{ employee.status }}
+            </span>
+          </td>
+          <td class="action-buttons">
+            <a [routerLink]="['/view', employee.id]" class="btn btn-info">View</a>
+            <a [routerLink]="['/edit', employee.id]" class="btn btn-warning">Edit</a>
+            <button (click)="deleteEmployee(employee.id)" class="btn btn-danger">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <div *ngIf="filteredEmployees.length === 0" class="no-data">
+      <p>No employees found.</p>
+    </div>
+  </div>
+</div>

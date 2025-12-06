@@ -1,0 +1,136 @@
+<div class="form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Edit Employee' : 'Add New Employee' }}</h2>
+    <a routerLink="/" class="btn-back">← Back to List</a>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" class="employee-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="firstName">First Name *</label>
+        <input 
+          type="text" 
+          id="firstName" 
+          [(ngModel)]="employee.firstName" 
+          name="firstName"
+          placeholder="Enter first name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">Last Name *</label>
+        <input 
+          type="text" 
+          id="lastName" 
+          [(ngModel)]="employee.lastName" 
+          name="lastName"
+          placeholder="Enter last name"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input 
+          type="email" 
+          id="email" 
+          [(ngModel)]="employee.email" 
+          name="email"
+          placeholder="Enter email address"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone *</label>
+        <input 
+          type="tel" 
+          id="phone" 
+          [(ngModel)]="employee.phone" 
+          name="phone"
+          placeholder="Enter phone number"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="department">Department *</label>
+        <select 
+          id="department" 
+          [(ngModel)]="employee.department" 
+          name="department"
+          required
+        >
+          <option value="">Select Department</option>
+          <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="position">Position *</label>
+        <input 
+          type="text" 
+          id="position" 
+          [(ngModel)]="employee.position" 
+          name="position"
+          placeholder="Enter position"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="salary">Salary ($) *</label>
+        <input 
+          type="number" 
+          id="salary" 
+          [(ngModel)]="employee.salary" 
+          name="salary"
+          placeholder="Enter salary"
+          min="0"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="joiningDate">Joining Date *</label>
+        <input 
+          type="date" 
+          id="joiningDate" 
+          [(ngModel)]="employee.joiningDate" 
+          name="joiningDate"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="status">Status *</label>
+        <select 
+          id="status" 
+          [(ngModel)]="employee.status" 
+          name="status"
+          required
+        >
+          <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        {{ isEditMode ? 'Update Employee' : 'Add Employee' }}
+      </button>
+      <button type="button" (click)="cancel()" class="btn btn-secondary">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,79 @@
+<div class="detail-container" *ngIf="employee">
+  <div class="detail-header">
+    <h2>Employee Details</h2>
+    <a routerLink="/" class="btn-back">← Back to List</a>
+  </div>
+
+  <div class="employee-card">
+    <div class="card-header">
+      <div class="employee-avatar">
+        {{ employee.firstName.charAt(0) }}{{ employee.lastName.charAt(0) }}
+      </div>
+      <div class="employee-main-info">
+        <h1>{{ employee.firstName }} {{ employee.lastName }}</h1>
+        <p class="position">{{ employee.position }}</p>
+        <span class="status-badge" [class.active]="employee.status === 'Active'" 
+              [class.inactive]="employee.status === 'Inactive'">
+          {{ employee.status }}
+        </span>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Employee ID</span>
+          <span class="info-value">{{ employee.id }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Email</span>
+          <span class="info-value">{{ employee.email }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Phone</span>
+          <span class="info-value">{{ employee.phone }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Department</span>
+          <span class="info-value">{{ employee.department }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Position</span>
+          <span class="info-value">{{ employee.position }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Salary</span>
+          <span class="info-value">${{ employee.salary | number }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Joining Date</span>
+          <span class="info-value">{{ employee.joiningDate | date:'longDate' }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Tenure</span>
+          <span class="info-value">{{ calculateTenure() }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-actions">
+      <a [routerLink]="['/edit', employee.id]" class="btn btn-primary">Edit Employee</a>
+      <button (click)="deleteEmployee()" class="btn btn-danger">Delete Employee</button>
+    </div>
+  </div>
+</div>
+
+<div class="detail-container" *ngIf="!employee">
+  <div class="error-message">
+    <h2>Employee Not Found</h2>
+    <p>The employee you're looking for doesn't exist.</p>
+    <a routerLink="/" class="btn btn-primary">Back to List</a>
+  </div>
+</div>
